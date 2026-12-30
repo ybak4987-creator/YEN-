@@ -1,0 +1,25 @@
+name: Export MEYUBA POS customer source
+on:
+  push:
+    paths:
+      - ".github/workflows/export-customer-source.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate source archive
+        run: |
+          test -s MEYUBA-POS-Musteri-5.8.3-KAYNAK.zip
+          unzip -t MEYUBA-POS-Musteri-5.8.3-KAYNAK.zip
+      - name: Publish temporary source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: meyuba-customer-source
+          path: MEYUBA-POS-Musteri-5.8.3-KAYNAK.zip
+          if-no-files-found: error
+          retention-days: 2
