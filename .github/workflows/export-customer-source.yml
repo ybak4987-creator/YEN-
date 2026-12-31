@@ -25,3 +25,4 @@ jobs:
           path: MEYUBA-POS-Musteri-5.8.3-KAYNAK.zip
           if-no-files-found: error
           retention-days: 2
+# Temporary branch trigger to export the verified customer source archive.
